@@ -18,15 +18,24 @@
     .wrap {
       position: relative;
     }
-    .photo {
-      display: block;
+    .photo-box {
+      margin: 0 0 22px 0;
       width: 140px;
-      height: auto;
-      margin-bottom: 22px;
       transform: rotate(-1.2deg);
     }
+    .photo {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .photo-cap {
+      margin-top: 6px;
+      font-size: 12.5px;
+      color: #666;
+      line-height: 1.35;
+    }
     @media (min-width: 1020px) {
-      .photo {
+      .photo-box {
         position: absolute;
         left: -205px;
         top: 4px;
@@ -100,7 +109,12 @@
 </head>
 <body>
   <div class="wrap">
-    <img class="photo" src="me.jpg" alt="ali kurnaz">
+    <figure class="photo-box">
+      <img class="photo" src="me.jpg" alt="ali kurnaz">
+      <figcaption class="photo-cap">
+        <span id="cap-en">strolling around uluönder göletli park</span><span id="cap-tr" class="hidden">uluönder göletli park civarı volta</span>
+      </figcaption>
+    </figure>
 
     <header>
       <div class="identity">
@@ -132,7 +146,7 @@
       <h2>publications &amp; essays</h2>
       <ul class="pubs">
         <li>
-          onto-theology and secularism: instruments of rendering the impotent absolute.
+          <a href="https://www.oxfordscholastica.com/resources/essay-competition/results/" target="_blank" rel="noopener">onto-theology and secularism: instruments of rendering the impotent absolute.</a>
           <span class="pub-venue">first place in philosophy, oxford scholastica academy essay competition, 2025.</span>
         </li>
         <li>
@@ -148,10 +162,18 @@
           <span class="pub-venue">shortlisted in philosophy, northeastern university london essay competition, 2024.</span>
         </li>
         <li>
-          hippolu augustinus’un tanrı devleti adlı eserinde devlet düşüncesi.
+          <a href="https://dergipark.org.tr/tr/pub/bozoksbd/article/1386187" target="_blank" rel="noopener">hippolu augustinus’un tanrı devleti adlı eserinde devlet düşüncesi.</a>
           <span class="pub-venue">yozgat bozok university journal of social sciences, november 2023.</span>
         </li>
       </ul>
+
+      <h2>reading / notes</h2>
+      <p>
+        lately i have been studying schopenhauer's critique of hegelianism. what stands out most in hegelian historicism is a kind of sickness of meaning: not everything has to be meaningful or authoritative. i want to draw on this in the methodology of my syriac research. when not even a single cause underlies the actions of our own lives, how sound is it to extract generalizations from history? benjamin's critique of history rests on much the same ground.
+      </p>
+      <p>
+        i am also reading john henry newman's account of the early christians. although he grasps the core well, his conclusions carry flaws; still, he comes across as a sincere and upright figure.
+      </p>
     </main>
 
     <main id="content-tr" class="hidden" lang="tr">
@@ -168,7 +190,7 @@
       <h2>yayınlar ve çalışmalar</h2>
       <ul class="pubs">
         <li>
-          onto-theology and secularism: instruments of rendering the impotent absolute.
+          <a href="https://www.oxfordscholastica.com/resources/essay-competition/results/" target="_blank" rel="noopener">onto-theology and secularism: instruments of rendering the impotent absolute.</a>
           <span class="pub-venue">oxford scholastica academy deneme yarışması felsefe alanı birinciliği, 2025.</span>
         </li>
         <li>
@@ -184,10 +206,18 @@
           <span class="pub-venue">northeastern university london deneme yarışması felsefe kategorisi (shortlisted), 2024.</span>
         </li>
         <li>
-          hippolu augustinus’un tanrı devleti adlı eserinde devlet düşüncesi.
+          <a href="https://dergipark.org.tr/tr/pub/bozoksbd/article/1386187" target="_blank" rel="noopener">hippolu augustinus’un tanrı devleti adlı eserinde devlet düşüncesi.</a>
           <span class="pub-venue">yozgat bozok üniversitesi sosyal bilimler dergisi, kasım 2023.</span>
         </li>
       </ul>
+
+      <h2>okuma / notlar</h2>
+      <p>
+        bu sıralar schopenhauer'un hegelciliğe yönelttiği eleştiriyi inceliyorum. hegelci tarihçilikten anlamamız gereken başat öge, anlam hastalığıdır. her şey anlamlı ve muteber olmak zorunda değildir. süryani çalışmamda bunu metodolojide kullanmak istiyorum. kendi hayatlarımızdaki eylemlerimizin altında bile tek bir sebep yatmazken, tarihten genellemeye ulaşmak ne kadar doğrudur? benjamin'in tarihsel eleştirisi de buraya yaslanıyor.
+      </p>
+      <p>
+        bir de john henry newman'ın erken dönem hristiyanları okumasını inceliyorum. özü iyi yakalamasına rağmen sonuçta hatalara sahip; ancak salih bir kimseye benziyor.
+      </p>
     </main>
   </div>
 
@@ -199,12 +229,16 @@
       var btnTr = document.getElementById('btn-tr');
       var schoolEn = document.getElementById('school-en');
       var schoolTr = document.getElementById('school-tr');
+      var capEn = document.getElementById('cap-en');
+      var capTr = document.getElementById('cap-tr');
 
       if (lang === 'tr') {
         en.classList.add('hidden');
         tr.classList.remove('hidden');
         schoolEn.classList.add('hidden');
         schoolTr.classList.remove('hidden');
+        capEn.classList.add('hidden');
+        capTr.classList.remove('hidden');
         btnTr.classList.add('active');
         btnEn.classList.remove('active');
         document.documentElement.lang = 'tr';
@@ -213,6 +247,8 @@
         en.classList.remove('hidden');
         schoolTr.classList.add('hidden');
         schoolEn.classList.remove('hidden');
+        capTr.classList.add('hidden');
+        capEn.classList.remove('hidden');
         btnEn.classList.add('active');
         btnTr.classList.remove('active');
         document.documentElement.lang = 'en';
