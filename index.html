@@ -6,7 +6,7 @@
   <title>ali kurnaz</title>
   <style>
     body {
-      max-width: 620px;
+      max-width: 600px;
       margin: 64px auto;
       padding: 0 22px;
       font-family: Georgia, "Times New Roman", serif;
@@ -34,6 +34,30 @@
       color: #666;
       line-height: 1.35;
     }
+    .side-shelf {
+      margin-top: 42px;
+      padding-top: 22px;
+      border-top: 1px solid #e5e5e5;
+      font-size: 14px;
+      line-height: 1.55;
+      color: #333;
+    }
+    .side-shelf h3 {
+      font-size: 14px;
+      font-weight: normal;
+      margin: 0 0 8px 0;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      color: #111;
+    }
+    .side-shelf .shelf-block {
+      margin-bottom: 20px;
+    }
+    .side-shelf p {
+      margin: 0 0 8px 0;
+      font-size: 13.5px;
+      color: #555;
+    }
     @media (min-width: 1020px) {
       .photo-box {
         position: absolute;
@@ -42,6 +66,17 @@
         width: 158px;
         margin-bottom: 0;
         transform: rotate(-1.5deg);
+      }
+    }
+    @media (min-width: 1140px) {
+      .side-shelf {
+        position: absolute;
+        right: -255px;
+        top: 6px;
+        width: 215px;
+        margin-top: 0;
+        padding-top: 0;
+        border-top: none;
       }
     }
     header {
@@ -59,6 +94,7 @@
     .meta {
       font-size: 14.5px;
       color: #444;
+      line-height: 1.5;
     }
     .meta a {
       color: #444;
@@ -123,6 +159,10 @@
           <span id="school-en">anadolu university</span><span id="school-tr" class="hidden">anadolu üniversitesi</span>
           ·
           <a href="mailto:alikurnaz@anadolu.edu.tr">alikurnaz@anadolu.edu.tr</a>
+          ·
+          <a href="https://anadolu.academia.edu/AliKurnaz" target="_blank" rel="noopener">academia</a>
+          ·
+          <a href="https://www.youtube.com/@alikurnaz4782" target="_blank" rel="noopener">youtube</a>
         </div>
       </div>
       <nav class="lang" aria-label="language switch">
@@ -137,10 +177,10 @@
         hello, i am ali kurnaz, a sophomore studying political science and public administration at anadolu university.
       </p>
       <p>
-        my work, and the projects i am currently developing, center on the problem of political theology and the theologico-political. within this framework, i want to examine the theologico-political tendencies of syriac and coptic christians, their engagements with centers of power, and how they orient their spirituality toward authority.
+        my work, and the projects i am currently developing, center on the problem of political theology and the theologico-political. for my master's thesis, i plan to examine the theologico-political tendencies of syriac and coptic christians, their engagements with centers of power, and how they orient their spirituality toward authority.
       </p>
       <p>
-        looking ahead to doctoral research, i hope to study eric voegelin's political theology alongside the böckenförde paradox. in preparation for this, my current readings and research focus on catholic social and political thought, the constitutional state, critiques of modernity, heidegger, islamic political thought, and dominican mysticism.
+        looking ahead to doctoral research, i hope to study eric voegelin's political theology alongside the böckenförde paradox. in preparation for this, my current readings and research focus on the problem of political theology in max stirner, testing the difference between the constitutional state and the ancient state, catholic social and political thought, critiques of modernity, heidegger, islamic political thought, and dominican mysticism.
       </p>
 
       <h2>publications &amp; essays</h2>
@@ -181,10 +221,10 @@
         merhaba, ben ali kurnaz. anadolu üniversitesi siyaset bilimi ve kamu yönetimi bölümünde ikinci sınıf öğrencisiyim.
       </p>
       <p>
-        mevcut ve tasarladığım çalışmalarım siyasal ilahiyat problemi ve teolojik-politik alan üzerine yoğunlaşıyor. bu çerçevede süryani ve koptik hristiyanların teolojik-politik eğilimlerini, güç odaklarıyla kurdukları ilişkileri ve maneviyatlarını otoriteye nasıl yönelttiklerini incelemek istiyorum.
+        mevcut ve tasarladığım çalışmalarım siyasal ilahiyat problemi ve teolojik-politik alan üzerine yoğunlaşıyor. yüksek lisans tezimde süryani ve koptik hristiyanların teolojik-politik eğilimlerini, güç odaklarıyla kurdukları ilişkileri ve maneviyatlarını otoriteye nasıl yönelttiklerini incelemeyi planlıyorum.
       </p>
       <p>
-        doktora sürecimde eric voegelin'in siyasal ilahiyatı ile böckenförde paradoksu üzerine çalışmayı hedefliyorum. bu doğrultuda katolik sosyal ve siyasal düşüncesi, anayasal devlet, modernizm eleştirisi, heidegger, islam siyasal düşüncesi ve dominiken mistisizmi üzerine okumalarımı sürdürüyorum.
+        doktora sürecimde eric voegelin'in siyasal ilahiyatı ile böckenförde paradoksu üzerine çalışmayı hedefliyorum. bu doğrultuda güncel okumalarım ve araştırmalarım max stirner'de siyasal ilahiyat problemi, anayasal devlet ile antik devlet arasındaki farkın sınanması, katolik sosyal ve siyasal düşüncesi, modernizm eleştirisi, heidegger, islam siyasal düşüncesi ve dominiken mistisizmi üzerine yoğunlaşıyor.
       </p>
 
       <h2>yayınlar ve çalışmalar</h2>
@@ -219,36 +259,55 @@
         bir de john henry newman'ın erken dönem hristiyanları okumasını inceliyorum. özü iyi yakalamasına rağmen sonuçta hatalara sahip; ancak salih bir kimseye benziyor.
       </p>
     </main>
+
+    <aside class="side-shelf">
+      <div class="shelf-block">
+        <h3><span id="sh-music-en">music</span><span id="sh-music-tr" class="hidden">müzik</span></h3>
+        <p id="sh-music-note-en">send a spotify track or playlist link to embed a playable player here.</p>
+        <p id="sh-music-note-tr" class="hidden">burada çalınabilir durması için bir spotify parça veya çalma listesi linki atabilirsin.</p>
+      </div>
+      <div class="shelf-block">
+        <h3><span id="sh-films-en">films</span><span id="sh-films-tr" class="hidden">filmler</span></h3>
+        <p>...</p>
+      </div>
+      <div class="shelf-block">
+        <h3><span id="sh-notes-en">fragments</span><span id="sh-notes-tr" class="hidden">kısa yazılar</span></h3>
+        <p>...</p>
+      </div>
+    </aside>
   </div>
 
   <script>
     function setLang(lang) {
-      var en = document.getElementById('content-en');
-      var tr = document.getElementById('content-tr');
+      var pairs = [
+        ['content-en', 'content-tr'],
+        ['school-en', 'school-tr'],
+        ['cap-en', 'cap-tr'],
+        ['sh-music-en', 'sh-music-tr'],
+        ['sh-music-note-en', 'sh-music-note-tr'],
+        ['sh-films-en', 'sh-films-tr'],
+        ['sh-notes-en', 'sh-notes-tr']
+      ];
       var btnEn = document.getElementById('btn-en');
       var btnTr = document.getElementById('btn-tr');
-      var schoolEn = document.getElementById('school-en');
-      var schoolTr = document.getElementById('school-tr');
-      var capEn = document.getElementById('cap-en');
-      var capTr = document.getElementById('cap-tr');
+
+      for (var i = 0; i < pairs.length; i++) {
+        var enEl = document.getElementById(pairs[i][0]);
+        var trEl = document.getElementById(pairs[i][1]);
+        if (lang === 'tr') {
+          enEl.classList.add('hidden');
+          trEl.classList.remove('hidden');
+        } else {
+          trEl.classList.add('hidden');
+          enEl.classList.remove('hidden');
+        }
+      }
 
       if (lang === 'tr') {
-        en.classList.add('hidden');
-        tr.classList.remove('hidden');
-        schoolEn.classList.add('hidden');
-        schoolTr.classList.remove('hidden');
-        capEn.classList.add('hidden');
-        capTr.classList.remove('hidden');
         btnTr.classList.add('active');
         btnEn.classList.remove('active');
         document.documentElement.lang = 'tr';
       } else {
-        tr.classList.add('hidden');
-        en.classList.remove('hidden');
-        schoolTr.classList.add('hidden');
-        schoolEn.classList.remove('hidden');
-        capTr.classList.add('hidden');
-        capEn.classList.remove('hidden');
         btnEn.classList.add('active');
         btnTr.classList.remove('active');
         document.documentElement.lang = 'en';
