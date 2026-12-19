@@ -146,6 +146,27 @@
       color: #555;
       font-size: 15px;
     }
+    .reading-now {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+      margin-top: 10px;
+    }
+    .reading-now img {
+      width: 115px;
+      height: auto;
+      display: block;
+      flex-shrink: 0;
+    }
+    .reading-now p {
+      margin: 0;
+    }
+    @media (max-width: 520px) {
+      .reading-now {
+        flex-direction: column;
+        gap: 14px;
+      }
+    }
     .hidden {
       display: none;
     }
@@ -228,6 +249,16 @@
 
       <h2>languages</h2>
       <p>turkish, english, ecclesiastical latin.</p>
+
+      <h2>what am i reading now?</h2>
+      <div class="reading-now">
+        <a href="https://yalebooks.yale.edu/book/9780300263329/three-powers-in-heaven/" target="_blank" rel="noopener">
+          <img src="three-powers-in-heaven.jpg" alt="three powers in heaven">
+        </a>
+        <p>
+          i think emanuel fiano's methodology and the unnamed historical approach he develops have not received the attention they deserve. the new concepts he introduces and the compelling way he brings the ancient and the modern into dialogue are remarkable. there seems to be a single conclusion one can draw from the book, and it feels like one i will hold onto as a guiding principle throughout my life: just as there is no single cause, there is no single outcome.
+        </p>
+      </div>
     </main>
 
     <main id="content-tr" class="hidden" lang="tr">
@@ -278,6 +309,16 @@
 
       <h2>diller</h2>
       <p>türkçe, ingilizce, kilise latincesi.</p>
+
+      <h2>şu anda ne okuyorum?</h2>
+      <div class="reading-now">
+        <a href="https://yalebooks.yale.edu/book/9780300263329/three-powers-in-heaven/" target="_blank" rel="noopener">
+          <img src="three-powers-in-heaven.jpg" alt="three powers in heaven">
+        </a>
+        <p>
+          emanuel fiano'nun kurduğu metodolojiye ve isimlendirmediği tarihsel yaklaşımına gerekli önemin verilmediğini düşünüyorum. ortaya attığı yeni kavramlar ve antik olan ile modern olanı muteber biçimde kavuşturması muazzam. kitaptan çıkarılabilecek tek bir sonuç var gibi duruyor, ve benim hayatım boyunca kendime şiar edinecek gibi durduğum o sonuç: tek bir neden olmadığı gibi tek bir sonuç da yok.
+        </p>
+      </div>
     </main>
 
     <aside class="side-shelf">
