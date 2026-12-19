@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ali kurnaz</title>
+  <style>
+    body {
+      max-width: 640px;
+      margin: 56px auto;
+      padding: 0 20px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 17px;
+      line-height: 1.65;
+      color: #111;
+      background: #fff;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 36px;
+    }
+    h1 {
+      font-size: 22px;
+      font-weight: normal;
+      margin: 0;
+    }
+    .lang {
+      font-size: 14px;
+    }
+    .lang a {
+      color: #00e;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .lang a.active {
+      color: #111;
+      text-decoration: underline;
+    }
+    p {
+      margin: 0 0 20px 0;
+    }
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>ali kurnaz</h1>
+    <nav class="lang" aria-label="language switch">
+      <a id="btn-en" class="active" onclick="setLang('en'); return false;" href="#en">en</a>
+      /
+      <a id="btn-tr" onclick="setLang('tr'); return false;" href="#tr">tr</a>
+    </nav>
+  </header>
+
+  <main id="content-en">
+    <p>
+      hello, i am ali kurnaz, a sophomore studying political science and public administration at anadolu university.
+    </p>
+    <p>
+      my work, and the projects i am currently developing, center on the problem of political theology and the theologico-political. within this framework, i want to examine the theologico-political tendencies of syriac and coptic christians, their engagements with centers of power, and how they orient their spirituality toward authority.
+    </p>
+    <p>
+      looking ahead to doctoral research, i hope to study eric voegelin's political theology alongside the böckenförde paradox. in preparation for this, my current readings and research focus on catholic social and political thought, the constitutional state, critiques of modernity, heidegger, islamic political thought, and dominican mysticism.
+    </p>
+  </main>
+
+  <main id="content-tr" class="hidden" lang="tr">
+    <p>
+      merhaba, ben ali kurnaz. anadolu üniversitesi siyaset bilimi ve kamu yönetimi bölümünde ikinci sınıf öğrencisiyim.
+    </p>
+    <p>
+      mevcut ve tasarladığım çalışmalarım siyasal ilahiyat problemi ve teolojik-politik alan üzerine yoğunlaşıyor. bu çerçevede süryani ve koptik hristiyanların teolojik-politik eğilimlerini, güç odaklarıyla kurdukları ilişkileri ve maneviyatlarını otoriteye nasıl yönelttiklerini incelemek istiyorum.
+    </p>
+    <p>
+      doktora sürecimde eric voegelin'in siyasal ilahiyatı ile böckenförde paradoksu üzerine çalışmayı hedefliyorum. bu doğrultuda katolik sosyal ve siyasal düşüncesi, anayasal devlet, modernizm eleştirisi, heidegger, islam siyasal düşüncesi ve dominiken mistisizmi üzerine okumalarımı sürdürüyorum.
+    </p>
+  </main>
+
+  <script>
+    function setLang(lang) {
+      var en = document.getElementById('content-en');
+      var tr = document.getElementById('content-tr');
+      var btnEn = document.getElementById('btn-en');
+      var btnTr = document.getElementById('btn-tr');
+
+      if (lang === 'tr') {
+        en.classList.add('hidden');
+        tr.classList.remove('hidden');
+        btnTr.classList.add('active');
+        btnEn.classList.remove('active');
+        document.documentElement.lang = 'tr';
+      } else {
+        tr.classList.add('hidden');
+        en.classList.remove('hidden');
+        btnEn.classList.add('active');
+        btnTr.classList.remove('active');
+        document.documentElement.lang = 'en';
+      }
+    }
+  </script>
+</body>
+</html>
