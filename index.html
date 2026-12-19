@@ -50,6 +50,14 @@
       text-underline-offset: 3px;
       color: #111;
     }
+    .side-shelf h3 a {
+      color: #111;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .side-shelf h3 a:hover {
+      color: #00e;
+    }
     .side-shelf .shelf-block {
       margin-bottom: 20px;
     }
@@ -262,9 +270,10 @@
 
     <aside class="side-shelf">
       <div class="shelf-block">
-        <h3><span id="sh-music-en">music</span><span id="sh-music-tr" class="hidden">müzik</span></h3>
-        <p id="sh-music-note-en">send a spotify track or playlist link to embed a playable player here.</p>
-        <p id="sh-music-note-tr" class="hidden">burada çalınabilir durması için bir spotify parça veya çalma listesi linki atabilirsin.</p>
+        <h3><a href="music.html"><span id="sh-music-en">music</span><span id="sh-music-tr" class="hidden">müzik</span></a></h3>
+        <iframe style="border-radius:8px; margin-top:4px;" src="https://open.spotify.com/embed/track/4ctZeUhZWACVlAlyDYRf0Z?utm_source=generator&theme=0" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+        <p id="sh-music-note-en" style="margin-top:6px;"><a href="music.html" style="color:#555;">essays on music →</a></p>
+        <p id="sh-music-note-tr" class="hidden" style="margin-top:6px;"><a href="music.html" style="color:#555;">müzik yazıları →</a></p>
       </div>
       <div class="shelf-block">
         <h3><span id="sh-films-en">films</span><span id="sh-films-tr" class="hidden">filmler</span></h3>
