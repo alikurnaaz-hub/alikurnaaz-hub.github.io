@@ -6,28 +6,62 @@
   <title>ali kurnaz</title>
   <style>
     body {
-      max-width: 640px;
-      margin: 56px auto;
-      padding: 0 20px;
+      max-width: 620px;
+      margin: 64px auto;
+      padding: 0 22px;
       font-family: Georgia, "Times New Roman", serif;
-      font-size: 17px;
+      font-size: 16.5px;
       line-height: 1.65;
       color: #111;
       background: #fff;
+    }
+    .wrap {
+      position: relative;
+    }
+    .photo {
+      display: block;
+      width: 140px;
+      height: auto;
+      margin-bottom: 22px;
+      transform: rotate(-1.2deg);
+    }
+    @media (min-width: 1020px) {
+      .photo {
+        position: absolute;
+        left: -205px;
+        top: 4px;
+        width: 158px;
+        margin-bottom: 0;
+        transform: rotate(-1.5deg);
+      }
     }
     header {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      margin-bottom: 36px;
+      gap: 16px;
+      margin-bottom: 34px;
     }
-    h1 {
+    .identity h1 {
       font-size: 22px;
       font-weight: normal;
-      margin: 0;
+      margin: 0 0 4px 0;
+    }
+    .meta {
+      font-size: 14.5px;
+      color: #444;
+    }
+    .meta a {
+      color: #444;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .meta a:hover {
+      color: #000;
     }
     .lang {
       font-size: 14px;
+      white-space: nowrap;
     }
     .lang a {
       color: #00e;
@@ -41,44 +75,113 @@
     p {
       margin: 0 0 20px 0;
     }
+    h2 {
+      font-size: 17px;
+      font-weight: normal;
+      margin: 38px 0 14px 0;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+    ul.pubs {
+      margin: 0;
+      padding-left: 18px;
+    }
+    ul.pubs li {
+      margin-bottom: 14px;
+    }
+    .pub-venue {
+      color: #555;
+      font-size: 15px;
+    }
     .hidden {
       display: none;
     }
   </style>
 </head>
 <body>
-  <header>
-    <h1>ali kurnaz</h1>
-    <nav class="lang" aria-label="language switch">
-      <a id="btn-en" class="active" onclick="setLang('en'); return false;" href="#en">en</a>
-      /
-      <a id="btn-tr" onclick="setLang('tr'); return false;" href="#tr">tr</a>
-    </nav>
-  </header>
+  <div class="wrap">
+    <img class="photo" src="me.jpg" alt="ali kurnaz">
 
-  <main id="content-en">
-    <p>
-      hello, i am ali kurnaz, a sophomore studying political science and public administration at anadolu university.
-    </p>
-    <p>
-      my work, and the projects i am currently developing, center on the problem of political theology and the theologico-political. within this framework, i want to examine the theologico-political tendencies of syriac and coptic christians, their engagements with centers of power, and how they orient their spirituality toward authority.
-    </p>
-    <p>
-      looking ahead to doctoral research, i hope to study eric voegelin's political theology alongside the böckenförde paradox. in preparation for this, my current readings and research focus on catholic social and political thought, the constitutional state, critiques of modernity, heidegger, islamic political thought, and dominican mysticism.
-    </p>
-  </main>
+    <header>
+      <div class="identity">
+        <h1>ali kurnaz</h1>
+        <div class="meta">
+          <span id="school-en">anadolu university</span><span id="school-tr" class="hidden">anadolu üniversitesi</span>
+          ·
+          <a href="mailto:alikurnaz@anadolu.edu.tr">alikurnaz@anadolu.edu.tr</a>
+        </div>
+      </div>
+      <nav class="lang" aria-label="language switch">
+        <a id="btn-en" class="active" onclick="setLang('en'); return false;" href="#en">en</a>
+        /
+        <a id="btn-tr" onclick="setLang('tr'); return false;" href="#tr">tr</a>
+      </nav>
+    </header>
 
-  <main id="content-tr" class="hidden" lang="tr">
-    <p>
-      merhaba, ben ali kurnaz. anadolu üniversitesi siyaset bilimi ve kamu yönetimi bölümünde ikinci sınıf öğrencisiyim.
-    </p>
-    <p>
-      mevcut ve tasarladığım çalışmalarım siyasal ilahiyat problemi ve teolojik-politik alan üzerine yoğunlaşıyor. bu çerçevede süryani ve koptik hristiyanların teolojik-politik eğilimlerini, güç odaklarıyla kurdukları ilişkileri ve maneviyatlarını otoriteye nasıl yönelttiklerini incelemek istiyorum.
-    </p>
-    <p>
-      doktora sürecimde eric voegelin'in siyasal ilahiyatı ile böckenförde paradoksu üzerine çalışmayı hedefliyorum. bu doğrultuda katolik sosyal ve siyasal düşüncesi, anayasal devlet, modernizm eleştirisi, heidegger, islam siyasal düşüncesi ve dominiken mistisizmi üzerine okumalarımı sürdürüyorum.
-    </p>
-  </main>
+    <main id="content-en">
+      <p>
+        hello, i am ali kurnaz, a sophomore studying political science and public administration at anadolu university.
+      </p>
+      <p>
+        my work, and the projects i am currently developing, center on the problem of political theology and the theologico-political. within this framework, i want to examine the theologico-political tendencies of syriac and coptic christians, their engagements with centers of power, and how they orient their spirituality toward authority.
+      </p>
+      <p>
+        looking ahead to doctoral research, i hope to study eric voegelin's political theology alongside the böckenförde paradox. in preparation for this, my current readings and research focus on catholic social and political thought, the constitutional state, critiques of modernity, heidegger, islamic political thought, and dominican mysticism.
+      </p>
+
+      <h2>publications &amp; essays</h2>
+      <ul class="pubs">
+        <li>
+          onto-theology and secularism: instruments of rendering the impotent absolute.
+          <span class="pub-venue">first place in philosophy, oxford scholastica academy essay competition, 2025.</span>
+        </li>
+        <li>
+          from rational and national man to virtuous and cosmopolitan man: the theological and political history of human rights.
+          <span class="pub-venue">10th international insac congress, proceedings book chapter, 2025.</span>
+        </li>
+        <li>
+          coğrafi işaretli ürünün izinden saklı tarihe: inegöl cerrah kırsal mahallesi incelemesi.
+          <span class="pub-venue">international inegöl symposium, proceedings book chapter, 2025.</span>
+        </li>
+        <li>
+          hippolu augustinus’un tanrı devleti adlı eserinde devlet düşüncesi.
+          <span class="pub-venue">yozgat bozok university journal of social sciences, november 2023.</span>
+        </li>
+      </ul>
+    </main>
+
+    <main id="content-tr" class="hidden" lang="tr">
+      <p>
+        merhaba, ben ali kurnaz. anadolu üniversitesi siyaset bilimi ve kamu yönetimi bölümünde ikinci sınıf öğrencisiyim.
+      </p>
+      <p>
+        mevcut ve tasarladığım çalışmalarım siyasal ilahiyat problemi ve teolojik-politik alan üzerine yoğunlaşıyor. bu çerçevede süryani ve koptik hristiyanların teolojik-politik eğilimlerini, güç odaklarıyla kurdukları ilişkileri ve maneviyatlarını otoriteye nasıl yönelttiklerini incelemek istiyorum.
+      </p>
+      <p>
+        doktora sürecimde eric voegelin'in siyasal ilahiyatı ile böckenförde paradoksu üzerine çalışmayı hedefliyorum. bu doğrultuda katolik sosyal ve siyasal düşüncesi, anayasal devlet, modernizm eleştirisi, heidegger, islam siyasal düşüncesi ve dominiken mistisizmi üzerine okumalarımı sürdürüyorum.
+      </p>
+
+      <h2>yayınlar ve çalışmalar</h2>
+      <ul class="pubs">
+        <li>
+          onto-theology and secularism: instruments of rendering the impotent absolute.
+          <span class="pub-venue">oxford scholastica academy deneme yarışması felsefe alanı birinciliği, 2025.</span>
+        </li>
+        <li>
+          from rational and national man to virtuous and cosmopolitan man: the theological and political history of human rights.
+          <span class="pub-venue">10. uluslararası insac kongresi, tam metin bildiri kitabı bölümü, 2025.</span>
+        </li>
+        <li>
+          coğrafi işaretli ürünün izinden saklı tarihe: inegöl cerrah kırsal mahallesi incelemesi.
+          <span class="pub-venue">uluslararası inegöl sempozyumu, tam metin bildiri kitabı bölümü, 2025.</span>
+        </li>
+        <li>
+          hippolu augustinus’un tanrı devleti adlı eserinde devlet düşüncesi.
+          <span class="pub-venue">yozgat bozok üniversitesi sosyal bilimler dergisi, kasım 2023.</span>
+        </li>
+      </ul>
+    </main>
+  </div>
 
   <script>
     function setLang(lang) {
@@ -86,16 +189,22 @@
       var tr = document.getElementById('content-tr');
       var btnEn = document.getElementById('btn-en');
       var btnTr = document.getElementById('btn-tr');
+      var schoolEn = document.getElementById('school-en');
+      var schoolTr = document.getElementById('school-tr');
 
       if (lang === 'tr') {
         en.classList.add('hidden');
         tr.classList.remove('hidden');
+        schoolEn.classList.add('hidden');
+        schoolTr.classList.remove('hidden');
         btnTr.classList.add('active');
         btnEn.classList.remove('active');
         document.documentElement.lang = 'tr';
       } else {
         tr.classList.add('hidden');
         en.classList.remove('hidden');
+        schoolTr.classList.add('hidden');
+        schoolEn.classList.remove('hidden');
         btnEn.classList.add('active');
         btnTr.classList.remove('active');
         document.documentElement.lang = 'en';
