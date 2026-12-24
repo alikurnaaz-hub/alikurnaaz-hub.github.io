@@ -74,6 +74,29 @@
       font-size: 13.5px;
       color: #555;
     }
+    .shelf-list {
+      list-style: none;
+      margin: 4px 0 6px 0;
+      padding: 0;
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: #555;
+    }
+    .shelf-list li {
+      margin-bottom: 5px;
+    }
+    .shelf-list a {
+      color: #555;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    .shelf-list a:hover {
+      color: #00e;
+    }
+    .shelf-stars {
+      color: #777;
+      white-space: nowrap;
+    }
     @media (min-width: 1020px) {
       .photo-box {
         position: absolute;
@@ -367,8 +390,14 @@
         <p id="sh-music-note-tr" class="hidden" style="margin-top:6px;"><a href="music.html" style="color:#555;">müzik yazıları →</a></p>
       </div>
       <div class="shelf-block">
-        <h3><span id="sh-films-en">films</span><span id="sh-films-tr" class="hidden">filmler</span></h3>
-        <p>...</p>
+        <h3><a href="https://letterboxd.com/aeternipatris/" target="_blank" rel="noopener"><span id="sh-films-en">films</span><span id="sh-films-tr" class="hidden">filmler</span></a></h3>
+        <ul id="letterboxd-list" class="shelf-list">
+          <li><a href="https://letterboxd.com/aeternipatris/film/my-child/" target="_blank" rel="noopener">my child, 2013</a> <span class="shelf-stars">★★★★</span></li>
+          <li><a href="https://letterboxd.com/aeternipatris/film/short-sharp-shock/" target="_blank" rel="noopener">short sharp shock, 1998</a> <span class="shelf-stars">★★★½</span></li>
+          <li><a href="https://letterboxd.com/aeternipatris/film/the-wizard-of-the-kremlin/" target="_blank" rel="noopener">the wizard of the kremlin, 2025</a> <span class="shelf-stars">★★★★★</span></li>
+          <li><a href="https://letterboxd.com/aeternipatris/film/unabomber-2026/" target="_blank" rel="noopener">unabomber, 2026</a> <span class="shelf-stars">★★★★★</span></li>
+        </ul>
+        <p style="margin-top:4px;"><a href="https://letterboxd.com/aeternipatris/" target="_blank" rel="noopener" style="color:#555;">letterboxd →</a></p>
       </div>
       <div class="shelf-block">
         <h3><span id="sh-notes-en">essay</span><span id="sh-notes-tr" class="hidden">denemeler</span></h3>
@@ -422,6 +451,51 @@
         document.documentElement.lang = 'en';
       }
     }
+
+    (function loadLetterboxd() {
+      var listEl = document.getElementById('letterboxd-list');
+      if (!listEl || !window.fetch) return;
+      var url = 'https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent('https://letterboxd.com/aeternipatris/rss/');
+      fetch(url)
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (data) {
+          if (!data || data.status !== 'ok' || !Array.isArray(data.items) || !data.items.length) return;
+          var items = data.items.slice(0, 4);
+          var frag = document.createDocumentFragment();
+          for (var i = 0; i < items.length; i++) {
+            var it = items[i];
+            if (!it || !it.title || typeof it.link !== 'string' || it.link.indexOf('https://letterboxd.com/') !== 0) continue;
+            var raw = it.title.replace(/İ/g, 'i').toLowerCase();
+            var idx = raw.lastIndexOf(' - ');
+            var name = raw;
+            var stars = '';
+            if (idx > -1 && /[★½]/.test(raw.slice(idx + 3))) {
+              name = raw.slice(0, idx);
+              stars = raw.slice(idx + 3);
+            }
+            var li = document.createElement('li');
+            var a = document.createElement('a');
+            a.href = it.link;
+            a.target = '_blank';
+            a.rel = 'noopener';
+            a.textContent = name;
+            li.appendChild(a);
+            if (stars) {
+              li.appendChild(document.createTextNode(' '));
+              var span = document.createElement('span');
+              span.className = 'shelf-stars';
+              span.textContent = stars;
+              li.appendChild(span);
+            }
+            frag.appendChild(li);
+          }
+          if (frag.childNodes.length) {
+            listEl.textContent = '';
+            listEl.appendChild(frag);
+          }
+        })
+        .catch(function () {});
+    })();
   </script>
   <script data-goatcounter="https://alikurnaaz.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
